@@ -1,8 +1,12 @@
 ```bash
 # Install dependencies and setup
+# change db file 
+# DB_DATABASE=C:\{projects}\order-webhook-service\database\database.sqlite
+
 composer install
 php artisan key:generate
-echo.> database\database.sqlite
+echo.> database\database.sqlite   or # 3. Create fresh database using PHP (more reliable)
+php -r "file_put_contents('database/database.sqlite', ''); echo 'Database created successfully!\n';"
 
 
 php artisan migrate
